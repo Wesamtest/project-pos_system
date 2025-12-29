@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./image pos system/wcpos-icon.svg" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link
+      rel="stylesheet"
+      href="./css/fontawesome-free-7.1.0-web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+
+    <title>POS-US Stor</title>
+  </head>
+  <body>
+    <div
+      id="customAlert"
+      class="alert alert-success text-center position-fixed top-0 start-50 translate-middle-x w-25"
+      style="display: none; z-index: 9999"
+    ></div>
+    <div
+      id="customAlert2"
+      class="alert alert-danger text-center position-fixed top-0 start-50 translate-middle-x w-25"
+      style="display: none; z-index: 9999"
+    ></div>
+    <div class="blueNav">POS-US Store</div>
+
+    <div class="bluenav_height">
+      <div
+        class="btns"
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          position: relative;
+          top: 8px;
+        "
+      >
+        <button class="btn-pos"><i class="fas fa-cash-register"></i></button>
+        <button class="btn-product" id="productbtn" onclick="navegat_product()"><i class="fas fa-bag-shopping"></i></button>
+        <button class="btn-product"><i class="fa-solid fa-file"></i></button>
+        <button class="btn-product">
+          <i class="fa-solid fa-people-line"></i>
+        </button>
+        <button class="btn-report"><i class="fas fa-chart-bar"></i></button>
+      </div>
+    </div>
+    <!-- end main style -->
+    <div class="container-fluid">
+      <div class="row parent  gx-3 d-flex flex-wrap" style="margin-left: 3.8%;padding-top: 4.5%;">
+          <div class="combo-leftside resposivesmall col-lg-7 col-md-12 col-sm-12">
+          <div class="header">
+            <div class="form-floating">
+              <input
+                type="search"
+                class="p-2 w-100 m-auto rounded-2"
+                placeholder="Search Product..."
+                id="searchInput"
+              />
+              <div
+                class="btn1-option"
+                style="padding-top: 7px; display: flex; flex-direction: row"
+              >
+                <div class="stoklist d-flex flex-column" onclick="btnStock()">
+                  <p id="stockStutas">
+                    <i class="fa-regular fa-house"></i><span>stock status</span>
+                  </p>
+                  <div class="list-stock hidden" id="stoklist">
+                    <li><a href="" onclick="inStock(event)">in Stock</a></li>
+                    <li>
+                      <a href="" onclick="outStock(event)">Out of Stock</a>
+                    </li>
+                    <li><a href="">in Bockborder</a></li>
+                  </div>
+                </div>
+
+                <button
+                  class="btn1-section"
+                  onclick="featured(event)"
+                  id="featured"
+                >
+                  <i class="fa-solid fa-star"></i><span>Featured</span>
+                </button>
+                <button class="btn1-section" id="onsale" onclick=" clicksale()">
+                  <i class="fa-solid fa-sack-dollar"></i><span>On Sale</span>
+                </button>
+                <div
+                  class="categorylist d-flex flex-column"
+                  onclick="btncatecory()"
+                >
+                  <p>
+                    <i class="fa-regular fa-house"></i><span>category</span>
+                  </p>
+                  <div class="category-list hidden" id="category">
+                    <input
+                      type="text"
+                      placeholder="Search category..."
+                      id="searchCategory"
+                      class="p-2 mb-2 w-100 rounded-2 fs-6"
+                    />
+                    <li>
+                      <a href="#" onclick="accessories(event)">Accessories</a>
+                    </li>
+                    <li><a href="" onclick="Clothing(event)">Clothing</a></li>
+                    <li><a href="" onclick="Decor(event)">Decor</a></li>
+                    <li><a href="" onclick="Hoodies(event)">Hoodies</a></li>
+                    <li><a href="" onclick="Music(event)">Music</a></li>
+                    <li><a href="" onclick="Teshirts(event)">Teshirts</a></li>
+                    <li>
+                      <a href="" onclick="Uncategorized(event)"
+                        >Uncategorized</a
+                      >
+                    </li>
+                  </div>
+                </div>
+                <button class="btn1-section">
+                  <i class="fa-solid fa-folder"></i><span>Tag</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-auto">
+            <div class="liftside">
+              <div class="mainside">
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead class="trleft" style="background-color: #ddd">
+                      <tr class="headleftside">
+                        <th scope="col" class="prodcut-table px-5">Products</th>
+                        <th scope="col " class="px-3">Price</th>
+                      </tr>
+                    </thead>
+                    <tbody class="tbodyleft" id="items"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="rightside resposivesmalls col-lg-4 col-md-12 col-sm-12  " style="padding: 0;max-height: 506px;">        
+            <div class="header1 w-100"></div>
+            <div class="overflow-y-scroll" style="max-height: 150px; ">
+              <table class="table table-striped">
+                <thead style="background-color: #677e96">
+                  <tr class="tr">
+                    <th scope="col">QTY</th>
+                    <th scope="col">NAME</th>
+                    <th scope="col">PRICE</th>
+                    <th scope="col">TOTALE</th>
+                    <th scope="col"></th>
+                  </tr>
+                </thead>
+
+                <tbody id="cartTableBody"></tbody>
+              </table>
+            </div>
+            <div class="p-2 px-3 addition">
+              <div
+                class="d-flex justify-content-between"
+                style="font-size: 16px"
+              >
+                <p>Add Miscellaneous Product</p>
+                <button
+                  style="
+                    width: 25px;
+                    height: 25px;
+                    font-size: 16px;
+                    border-radius: 50%;
+                    background-color: #031f3d;
+                    color: beige;
+                    border: none;
+                    text-align: center;
+                  "
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+              <div
+                class="Addfee d-flex justify-content-between"
+                style="font-size: 16px; color: #031f3d"
+              >
+                <p>Add fee</p>
+                <button
+                  style="
+                    width: 25px;
+                    height: 25px;
+                    font-size: 16px;
+                    border-radius: 50%;
+                    background-color: #031f3d;
+                    color: beige;
+                    border: none;
+                    text-align: center;
+                  "
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+            <hr />
+            <div
+              class="reset p-2 px-3"
+              style="background-color: #f9fbfd"
+              id="reset"
+            ></div>
+            <div
+              class="buttons d-flex p-3"
+              style="background-color: #f1f5f9"
+              id="checkout"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout Popup -->
+      <div id="checkoutPopup" class="checkout-popup hidden">
+        <div class="checkout-content">
+          <h2>Checkout</h2>
+
+          <!-- Added this part -->
+          <p>
+            <strong>Cashier:</strong> Brenda <br />
+            <strong>Paying as customer:</strong> Guest
+          </p>
+          <hr />
+          <div >
+            <div class="table-responsive" style="max-height: 170px;">
+              <table id="checkoutTable">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="checkoutBody">
+                  <!-- Products will appear here -->
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="3" style="text-align: center">Subtotal:</td>
+                    <td id="checkoutSubTotal">$0.00</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" style="text-align: center">Taxes:</td>
+                    <td id="checkoutTaxes">$0.00</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" style="text-align: center">Total:</td>
+                    <td id="checkoutTotal">$0.00</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+           
+          
+
+          <div class="payment-section">
+           
+            <label for="cashAmount">Cash Amount Tendered:</label>
+              
+            <div class="amount-input">
+              <input
+                type="number"
+                id="cashAmount"
+                placeholder="Enter cash amount"
+              />
+            </div>
+            <p
+              id="changeText"
+              style="color: teal; font-weight: bold; margin-top: 10px"
+            ></p>
+          </div>
+           <div>
+              <P style="font-size: 17px;font-weight: bold;"><span id="idtotal" style="color:#677e96;"></span></P>
+
+            </div>
+
+          <div class="checkout-buttons">
+            <button class="btn-cancel" onclick="closePopup()">Cancel</button>
+            <button class="btn-process" id="processPayment">
+              Process Payment
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- process management -->
+    <div
+      id="processingPopup"
+      class="processing-popup py-5 d-flex justify-content-center align-items-center hidden"
+    >
+      <div class="processing-content py-3 rounded shadow bg-white mx-auto">
+        <div class="container-fluid">
+          <!-- Header -->
+          <div class="row align-items-center">
+            <div class="col text-center position-relative">
+              <h2 class="fw-bold mb-0 text-start">Receipt</h2>
+              <i
+                class="fa-solid fa-xmark position-absolute end-0 top-0 mt-1 me-2 btn-close text-muted"
+                id="closeProcessingPopup"
+                style="cursor: pointer"
+              ></i>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="row text-center mb-3 process-info align-items-center">
+            <div class="col-md-6 mb-2 text-md-start">
+              <p class="mb-0 fw-bold fs-6">POS-US Store</p>
+              <p class="mb-0 small text-secondary">1234 Maple Street</p>
+              <p class="mb-0 small text-secondary">Birmingham, AL 12345</p>
+              <p class="mb-0 small">
+                <a
+                  href="#"
+                  target="_blank"
+                  class="text-decoration-none text-primary"
+                  >wcpos.com</a
+                >
+              </p>
+              <p class="mb-0 small text-secondary">+1 (205) 555-0123</p>
+            </div>
+            <div class="col-md-6 mb-2 text-md-end">
+              <img
+                src="./image pos system/wcpos-icon.svg"
+                alt="Logo"
+                class="img-fluid"
+                style="max-width: 90px"
+              />
+            </div>
+          </div>
+
+          <!-- Transaction Details -->
+          <div class="tax">
+            <h2 class="fs-5 fw-semibold text-center mb-3">Tax Receipt</h2>
+            <div class="row mb-3 label small">
+              <div class="col-md-6">
+                <p class="mb-1">
+                  <strong>Transaction ID:</strong>
+                  <span id="processTransactionId">#123456</span>
+                </p>
+                <p class="mb-1">
+                  <strong>Date & Time:</strong>
+                  <span id="processDateTime">2025-11-10 18:30</span>
+                </p>
+              </div>
+              <div class="col-md-6 text-md-end">
+                <p class="mb-1">
+                  <strong>Cashier:</strong>
+                  <span id="processCashier">Brenda</span>
+                </p>
+                <p class="mb-1">
+                  <strong>Payment Method:</strong>
+                  <span id="processPaymentMethod">Cash</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-responsive"style="max-height: 170px;" >
+            <table class="table table-sm align-middle border-top">
+              <thead class="small text-secondary border-bottom">
+                <tr>
+                  <th>Product</th>
+                  <th class="text-center">Qty</th>
+                  <th class="text-center">Price</th>
+                  <th class="text-end">Total</th>
+                </tr>
+              </thead>
+              <tbody id="processItems">
+                <!--  -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="allInfo" class="text-end small mt-3">
+            <!--  -->
+          </div>
+
+          <!-- Addresses -->
+          <div class="row mt-3 small">
+            <div class="col-md-6">
+              <h6 class="fw-semibold mb-1">Billing address</h6>
+              <p class="text-muted mb-0">Guest</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+              <h6 class="fw-semibold mb-1">Shipping address</h6>
+              <p class="text-muted mb-0">N/A</p>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="text-center mt-4 small text-secondary">
+            Thanks for shopping with us!
+          </div>
+
+          <!-- Buttons -->
+          <div class="d-flex justify-content-center gap-2 mt-4">
+            <button
+              class="receipt-btn receipt-btn-close"
+              onclick="closeProcessingPopup()"
+            >
+              Close
+            </button>
+            <button class="receipt-btn receipt-btn-email">Email Receipt</button>
+            <button
+              class="receipt-btn receipt-btn-print"
+              onclick="window.print()"
+            >
+              Print Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- loader -->
+    <div
+      id="loader"
+      class="hidden d-flex justify-content-center align-items-center"
+    >
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+    <script src="./main.js"></script>
+    <script src="./bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="test.css"> -->
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="./css/fontawesome-free-7.1.0-web/css/all.min.css">
+    
+    <title>Test POS</title>
+</head>
+<body>
+    <div class="blueNav">Products - US Store</div>
+    <div class="bluenav_height">
+      <div
+        class="btns"
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          position: relative;
+          top: 8px;
+        "
+      >
+        <button class="btn-pos" onclick="navegit_Pos()"><i class="fas fa-cash-register"></i></button>
+        <button class="btn-product" ><i class="fas fa-bag-shopping"></i></button>
+        <button class="btn-product"><i class="fa-solid fa-file"></i></button>
+        <button class="btn-product">
+          <i class="fa-solid fa-people-line"></i>
+        </button>
+        <button class="btn-report"><i class="fas fa-chart-bar"></i></button>
+      </div>
+    </div>
+    <!-- end main style -->
+    <!--
+    <div class="allpage">
+        <div class="liftside">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur facere facilis eligendi delectus, eveniet soluta impedit animi deserunt repellat sapiente accusantium quia consequatur commodi asperiores dolorum debitis obcaecati itaque iure id? Voluptates repudiandae inventore expedita architecto eos magni aut possimus voluptatum alias. Eveniet in fugit porro, quia repellendus illo! Vero.
+        </div>
+        <div class="rightside">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi similique voluptatem quisquam delectus, incidunt in illum at quaerat quasi voluptates.
+        </div>
+    </div>
+    -->
+    <header>
+        <div class="filters">
+            <input type="text" placeholder="Search Products" id="search">
+
+            <div class="dropdown">
+                <button class="stylebtn" id="stockStatusBtn">Stock Status</button>
+                <div class="dropdown-content" id="stockStatusMenu">
+                    <p>In Stock</p>
+                    <p>Out Of Stock</p>
+                    <p>On Backorder</p>
+                </div>
+            <!-- </div> -->
+            <!-- <div class="dropdown"> -->
+                <button class="stylebtn" id="category">Category</button>
+                <div class="dropdown-content">
+                    <input type="text" placeholder="search-category">
+                    <option>Accessories</option>
+                    <option>Clothing</option>
+                    <option>Decor</option>
+                    <option>Hoodies</option>
+                    <option>Music</option>
+                    <option>T-Shirts</option>
+                    <option>Uncategorized</option>
+                </div>
+
+                <button class="stylebtn" id="tag">Tag</button>
+                <div class="dropdaown-content">
+                    <input type="text" placeholder="Search Tags">
+                </div>
+                <button class="stylebtn" id="on-sale">On Sale</button>
+                <button class="stylebtn" id="featured">Featured</button>
+            </div>
+        </div>
+
+        <div class="table">
+            <table>
+                <thead>
+                <tr>
+                    <th class="products-column">Product</th>
+                    <th>Stock</th>
+                    <th>Stock Status</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Regular Price</th>
+                    <th>Sale Price</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div  class="style-product">
+                            <img src="./image pos system/Hoodie.jpg" class="style-image" alt="">
+                            </div><div class="meta">
+                                    <!-- <img src="./image pos system/Hoodie.jpg" class="style-image" alt=""> -->
+                                    <textarea name="Hoodie" class="product-name">Hoodie</textarea>
+                                    <br>
+                                    <span>Color: <button class="meta-button">Blue,</button> <button class="meta-button">Red,</button> <button class="meta-button">Green</button></span>
+                                    <br>
+                                    <span>Logo: <button class="meta-button">Yes,</button> <button class="meta-button">No</button></span>
+                                    <br>
+                                    <button class="meta-button">Expand</button>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <input class="stock-cell" type="text" inputmode="numeric" placeholder="0">
+                            <br>
+                            <!-- <input type=""> -->
+                        </td>
+                        <td>
+                            <button class="stockStatus-cell">In Stock</button>
+                        </td>
+                        <td>
+                            <button class="category-cell">Hoodies</button>
+                        </td>
+                        <td>
+                            <div class="price-cell">
+                                <p>100.00$</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="regularprice-cell">
+                                <p>100.00$</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="saleprice-cell">
+                                <p>0.00$</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </header>
+
+    
+    <script src="test.js"></script>
+</body>
+</html>
